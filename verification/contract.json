@@ -1,0 +1,8 @@
+{
+  "scope": "解析有符号整数时长，可组合 d、h、m、s、ms、us、ns。上限为有符号 64 位正纳秒。",
+  "domain": "0..31 秒的合法串与尾随未知单位的串。",
+  "mutant": [
+    "        else { let c = s[i]; i += 1; if c == 's' { scale = 1000000000; } else if c == 'm' { scale = 60000000000; } else if c == 'h' { scale = 3600000000000; } else if c == 'd' { scale = 86400000000000; } else { return 0, false; } }",
+    "        else { let c = s[i]; i += 1; if c == 's' { scale = 1000000; } else if c == 'm' { scale = 60000000000; } else if c == 'h' { scale = 3600000000000; } else if c == 'd' { scale = 86400000000000; } else { return 0, false; } }"
+  ]
+}
