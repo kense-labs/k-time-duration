@@ -1,9 +1,20 @@
 # k-time-duration
 
-**规划中 · Planned** · K0042 · P1 · [MIT](LICENSE)
+K 语言的时长运算库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的时长运算库，属于「基础库 / 时间与日历」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+解析有符号整数时长，可组合 d、h、m、s、ms、us、ns。上限为有符号 64 位正纳秒。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/time.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import time_duration from "kense-labs/k-time-duration@main";
+```
+
+[实际接口](time_duration.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为0..31 秒的合法串与尾随未知单位的串。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
