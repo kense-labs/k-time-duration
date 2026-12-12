@@ -1,0 +1,15 @@
+# 时长运算接口草案
+
+建议导入名为 `time_duration`。以下为讨论用伪签名，未承诺 K ABI。
+
+```text
+parse_duration(input, options) -> Result
+duration_diagnostic(error) -> Diagnostic
+```
+
+| 契约 | 含义 |
+| --- | --- |
+| 输入 | 时刻与历法选项，首个夹具使用「为时长运算构造最小有效时刻与历法选项，调用 parse_duration。对照组覆盖闰日、负时间戳、跨日时刻」 |
+| 成功 | 返回带单位时间值，可按[验收用例](ACCEPTANCE.md)复核 |
+| 失败 | 保留错误分类和出错上下文。拒绝超范围日期和单位溢出 |
+| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
